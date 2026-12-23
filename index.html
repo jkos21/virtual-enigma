@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Enigma Machine | Authentic WWII Cryptographic Simulator</title>
+  <meta name="description" content="High-fidelity, historically authentic simulation of the German Enigma I, M3, and M4 cipher machines with interactive rotors, glowing lampboard, Steckerbrett plugboard, and live circuit tracer.">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/enigma-case.css">
+  <link rel="stylesheet" href="styles/rotors.css">
+  <link rel="stylesheet" href="styles/lampboard.css">
+  <link rel="stylesheet" href="styles/keyboard.css">
+  <link rel="stylesheet" href="styles/plugboard.css">
+  <link rel="stylesheet" href="styles/papertape.css">
+  <link rel="stylesheet" href="styles/circuit-tracer.css">
+</head>
+<body>
+
+  <!-- Top Operation Bar -->
+  <header class="app-header" role="banner">
+    <div class="brand">
+      <span class="brand-badge">CHIFFRIERMASCHINEN AG</span>
+      <h1 class="brand-title">VIRTUAL ENIGMA</h1>
+    </div>
+
+    <nav class="controls-toolbar" aria-label="Simulator Controls">
+      <!-- Machine Model Selector -->
+      <div class="control-group">
+        <label for="select-machine-model" class="control-label">Model</label>
+        <select id="select-machine-model" class="custom-select" aria-label="Select Enigma Machine Model">
+          <option value="I" selected>Enigma I (Heer / Luftwaffe)</option>
+          <option value="M3">Enigma M3 (Kriegsmarine 3-Rotor)</option>
+          <option value="M4">Enigma M4 (Kriegsmarine U-Boat)</option>
+        </select>
+      </div>
+
+      <!-- Reflector Selector -->
+      <div class="control-group">
+        <label for="select-reflector" class="control-label">Reflector (UKW)</label>
+        <select id="select-reflector" class="custom-select" aria-label="Select Umkehrwalze Reflector">
+          <option value="B" selected>Umkehrwalze B (Standard)</option>
+          <option value="A">Umkehrwalze A (Early)</option>
+          <option value="C">Umkehrwalze C</option>
+        </select>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-wood" id="btn-open-presets" title="Historical Presets & Messages">
+          <span class="icon">📜</span> Presets & Codes
+        </button>
+        <button type="button" class="btn btn-wood" id="btn-open-batch" title="Batch Encrypt or Decrypt Paragraphs">
+          <span class="icon">📝</span> Batch Text
+        </button>
+        <button type="button" class="btn btn-wood" id="btn-toggle-circuit" title="Inspect Live Electrical Circuit Flow">
+          <span class="icon">⚡</span> Signal Tracer
+        </button>
+        <button type="button" class="btn btn-wood" id="btn-open-manual" title="Operator's Field Manual & Bletchley Park History">
+          <span class="icon">📖</span> Manual
+        </button>
+        <button type="button" class="btn btn-wood" id="share-config-btn" title="Copy shareable link with current configuration">
+          <span class="icon">🔗</span> Share
+        </button>
+      </div>
+
+      <!-- Sound & Settings -->
+      <div class="sound-controls">
+        <button type="button" class="btn-sound" id="sound-mute-btn" title="Toggle Sound">
+          🔊 Sound On
+        </button>
+        <input type="range" id="sound-volume-slider" min="0" max="1" step="0.05" value="0.6" aria-label="Sound Volume" title="Volume">
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Viewport -->
+  <main class="main-workspace" id="main-content">
+
+    <!-- Enigma Wooden Case Container -->
+    <div class="enigma-chassis" id="enigma-chassis">
+
+      <!-- Case Top Plaque / Brass Plate -->
+      <div class="chassis-lid-plate">
+        <div class="metal-screw screw-tl"></div>
+        <div class="metal-screw screw-tr"></div>
+        <div class="brass-plaque">
+          <div class="plaque-eagle">✠</div>
+          <div class="plaque-text">
+            <span class="plaque-title">ENIGMA</span>
+            <span class="plaque-sub">Chiffriermaschinen A.G. Berlin W35</span>
+            <span class="plaque-serial">A-18492 / 1941</span>
+          </div>
+        </div>
+        <div class="chassis-options">
+          <label class="toggle-control" title="Toggle between letter (A-Z) and number (01-26) ring markings">
+            <input type="checkbox" id="toggle-number-display">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">01-26 Numbers</span>
+          </label>
+        </div>
+        <div class="metal-screw screw-bl"></div>
+        <div class="metal-screw screw-br"></div>
+      </div>
+
+      <!-- ROTOR BAY (Walzenlage) -->
+      <section class="enigma-panel rotor-bay" aria-label="Rotor Assembly Bay">
+        <div class="panel-header">
+          <h2 class="panel-title">WALZENLAGE (ROTORS)</h2>
+          <span class="panel-hint">Scroll wheel, click arrows, or select rotor types</span>
+        </div>
+        <div class="rotors-container" id="rotors-container">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </section>
+
+      <!-- LAMPBOARD (Lampenfeld) -->
+      <section class="enigma-panel lampboard-section" aria-label="Lampboard">
+        <div class="panel-header">
+          <h2 class="panel-title">LAMPENFELD</h2>
+        </div>
+        <div class="lampboard-grid" id="enigma-lampboard" role="status" aria-live="polite">
+          <!-- Row 1: Q W E R T Z U I O -->
+          <div class="lamp-row lamp-row-1">
+            <div class="lamp-bulb" data-char="Q"><span class="lamp-text">Q</span><div class="filament"></div></div>
+            <div class="lamp-bulb" data-char="W"><span class="lamp-text">W</span><div class="filament"></div></div>
+            <div class="lamp-bulb" data-char="E"><span class="lamp-text">E</span><div class="filament"></div></div>
+            <div class="lamp-bulb" data-char="R"><span class="lamp-text">R</span><div class="filament"></div></div>
+            <div class="lamp-bulb" data-char="T"><span class="lamp-text">T</span><div class="filament"></div></div>
+            <div class="lamp-bulb" data-char="Z"><span class="lamp-text">Z</span><div class="filament"></div></div>
+            <div class="lamp-bulb" data-char="U"><span class="lamp-text">U</span><div class="filament"></div></div>
+            <div class="lamp-bulb" data-char="I"><span class="lamp-text">I</span><div class="filament"></div></div>
+            <div class="lamp-bulb" data-char="O"><span class="lamp-text">O</span><div class="filament"></div></div>
+          </div>
+          <!-- Row 2: A S D F G H J K -->
+          <div class="lamp-row lamp-row-2">
+            <div class="lamp-bulb" data-char="A"><span class="lamp-text">A</span><div class="filament"></div></div>
+            <div class="lamp-bulb" data-char="S"><span class="lamp-text">S</span><div class="filament"></div></div>
+            <div class="lamp-bulb" data-char="D"><span class="lamp-text">D</span><div class="filament"></div></div>
+            <div class="lamp-bulb" data-char="F"><span class="lamp-text">F</span><div class="filament"></div></div>
+            <div class="lamp-bulb" data-char="G"><span class="lamp-text">G</span><div class="filament"></div></div>
+            <div class="lamp-bulb" data-char="H"><span class="lamp-text">H</span><div class="filament"></div></div>
+            <div class="lamp-bulb" data-char="J"><span class="lamp-text">J</span><div class="filament"></div></div>
+            <div class="lamp-bulb" data-char="K"><span class="lamp-text">K</span><div class="filament"></div></div>
+          </div>
+          <!-- Row 3: P Y X C V B N M L -->
+          <div class="lamp-row lamp-row-3">
+            <div class="lamp-bulb" data-char="P"><span class="lamp-text">P</span><div class="filament"></div></div>
+            <div class="lamp-bulb" data-char="Y"><span class="lamp-text">Y</span><div class="filament"></div></div>
+            <div class="lamp-bulb" data-char="X"><span class="lamp-text">X</span><div class="filament"></div></div>
+            <div class="lamp-bulb" data-char="C"><span class="lamp-text">C</span><div class="filament"></div></div>
+            <div class="lamp-bulb" data-char="V"><span class="lamp-text">V</span><div class="filament"></div></div>
+            <div class="lamp-bulb" data-char="B"><span class="lamp-text">B</span><div class="filament"></div></div>
+            <div class="lamp-bulb" data-char="N"><span class="lamp-text">N</span><div class="filament"></div></div>
+            <div class="lamp-bulb" data-char="M"><span class="lamp-text">M</span><div class="filament"></div></div>
+            <div class="lamp-bulb" data-char="L"><span class="lamp-text">L</span><div class="filament"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KEYBOARD (Tastatur) -->
+      <section class="enigma-panel keyboard-section" aria-label="Enigma Keyboard">
+        <div class="panel-header">
+          <h2 class="panel-title">TASTATUR (KEYBOARD)</h2>
+          <span class="panel-hint">Type on your physical keyboard or click keys</span>
+        </div>
+        <div class="keyboard-grid" id="enigma-keyboard" role="group" aria-label="Typewriter Keyboard">
+          <!-- Row 1 -->
+          <div class="key-row key-row-1">
+            <button type="button" class="key-btn" data-key="Q" aria-label="Key Q"><span class="key-chrome"><span class="key-cap">Q</span></span></button>
+            <button type="button" class="key-btn" data-key="W" aria-label="Key W"><span class="key-chrome"><span class="key-cap">W</span></span></button>
+            <button type="button" class="key-btn" data-key="E" aria-label="Key E"><span class="key-chrome"><span class="key-cap">E</span></span></button>
+            <button type="button" class="key-btn" data-key="R" aria-label="Key R"><span class="key-chrome"><span class="key-cap">R</span></span></button>
+            <button type="button" class="key-btn" data-key="T" aria-label="Key T"><span class="key-chrome"><span class="key-cap">T</span></span></button>
+            <button type="button" class="key-btn" data-key="Z" aria-label="Key Z"><span class="key-chrome"><span class="key-cap">Z</span></span></button>
+            <button type="button" class="key-btn" data-key="U" aria-label="Key U"><span class="key-chrome"><span class="key-cap">U</span></span></button>
+            <button type="button" class="key-btn" data-key="I" aria-label="Key I"><span class="key-chrome"><span class="key-cap">I</span></span></button>
+            <button type="button" class="key-btn" data-key="O" aria-label="Key O"><span class="key-chrome"><span class="key-cap">O</span></span></button>
+          </div>
+          <!-- Row 2 -->
+          <div class="key-row key-row-2">
+            <button type="button" class="key-btn" data-key="A" aria-label="Key A"><span class="key-chrome"><span class="key-cap">A</span></span></button>
+            <button type="button" class="key-btn" data-key="S" aria-label="Key S"><span class="key-chrome"><span class="key-cap">S</span></span></button>
+            <button type="button" class="key-btn" data-key="D" aria-label="Key D"><span class="key-chrome"><span class="key-cap">D</span></span></button>
+            <button type="button" class="key-btn" data-key="F" aria-label="Key F"><span class="key-chrome"><span class="key-cap">F</span></span></button>
+            <button type="button" class="key-btn" data-key="G" aria-label="Key G"><span class="key-chrome"><span class="key-cap">G</span></span></button>
+            <button type="button" class="key-btn" data-key="H" aria-label="Key H"><span class="key-chrome"><span class="key-cap">H</span></span></button>
+            <button type="button" class="key-btn" data-key="J" aria-label="Key J"><span class="key-chrome"><span class="key-cap">J</span></span></button>
+            <button type="button" class="key-btn" data-key="K" aria-label="Key K"><span class="key-chrome"><span class="key-cap">K</span></span></button>
+          </div>
+          <!-- Row 3 -->
+          <div class="key-row key-row-3">
+            <button type="button" class="key-btn" data-key="P" aria-label="Key P"><span class="key-chrome"><span class="key-cap">P</span></span></button>
+            <button type="button" class="key-btn" data-key="Y" aria-label="Key Y"><span class="key-chrome"><span class="key-cap">Y</span></span></button>
+            <button type="button" class="key-btn" data-key="X" aria-label="Key X"><span class="key-chrome"><span class="key-cap">X</span></span></button>
+            <button type="button" class="key-btn" data-key="C" aria-label="Key C"><span class="key-chrome"><span class="key-cap">C</span></span></button>
+            <button type="button" class="key-btn" data-key="V" aria-label="Key V"><span class="key-chrome"><span class="key-cap">V</span></span></button>
+            <button type="button" class="key-btn" data-key="B" aria-label="Key B"><span class="key-chrome"><span class="key-cap">B</span></span></button>
+            <button type="button" class="key-btn" data-key="N" aria-label="Key N"><span class="key-chrome"><span class="key-cap">N</span></span></button>
+            <button type="button" class="key-btn" data-key="M" aria-label="Key M"><span class="key-chrome"><span class="key-cap">M</span></span></button>
+            <button type="button" class="key-btn" data-key="L" aria-label="Key L"><span class="key-chrome"><span class="key-cap">L</span></span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAPER TAPE PRINTER (Schreibstreifen) -->
+      <section class="enigma-panel paper-tape-section" aria-label="Paper Tape Output">
+        <div class="tape-header">
+          <div class="tape-title-box">
+            <span class="tape-icon">📜</span>
+            <span class="tape-title">SCHREIBSTREIFEN (TELEPRINTER TAPE)</span>
+          </div>
+          <div class="tape-grouping-selector">
+            <span class="group-label">Grouping:</span>
+            <button type="button" class="group-btn active" data-group="5" title="5-letter Wehrmacht blocks">5-Letter</button>
+            <button type="button" class="group-btn" data-group="4" title="4-letter Kriegsmarine blocks">4-Letter</button>
+            <button type="button" class="group-btn" data-group="0" title="Continuous stream">None</button>
+          </div>
+        </div>
+
+        <div class="tape-chute" id="tape-container">
+          <div class="tape-feed-slot"></div>
+          <div class="paper-ribbon">
+            <div class="tape-row">
+              <span class="tape-row-label">PLAIN:</span>
+              <div class="tape-strip plain-tape" id="plain-tape-strip" aria-label="Plaintext output"></div>
+            </div>
+            <div class="tape-row">
+              <span class="tape-row-label">CIPHER:</span>
+              <div class="tape-strip cipher-tape" id="cipher-tape-strip" aria-label="Ciphertext output"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tape-toolbar">
+          <button type="button" class="btn btn-sm" id="copy-cipher-btn" title="Copy encrypted text">
+            📋 Copy Ciphertext
+          </button>
+          <button type="button" class="btn btn-sm" id="download-transcript-btn" title="Download text transcript">
+            💾 Download Transcript
+          </button>
+          <button type="button" class="btn btn-sm btn-danger" id="clear-tape-btn" title="Clear teleprinter tape">
+            🗑️ Clear Tape
+          </button>
+        </div>
+      </section>
+
+      <!-- PLUGBOARD (Steckerbrett) -->
+      <section class="enigma-panel steckerbrett-section" aria-label="Steckerbrett Plugboard">
+        <div class="stecker-header">
+          <div>
+            <h2 class="panel-title">STECKERBRETT (PLUGBOARD)</h2>
+            <div class="stecker-status" id="stecker-summary-text">No plugs connected (direct 1:1)</div>
+          </div>
+          <div class="stecker-actions">
+            <button type="button" class="btn btn-sm btn-wood" id="btn-random-plugs" title="Connect 10 random military pairs">
+              🎲 Random 10 Plugs
+            </button>
+            <button type="button" class="btn btn-sm btn-danger" id="btn-clear-plugs" title="Remove all cables">
+              Unplug All
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive SVG Cords and Sockets Container -->
+        <div class="steckerbrett-board">
+          <svg class="plugboard-svg-layer" id="plugboard-svg" aria-hidden="true"></svg>
+          <div class="plugboard-sockets-layer" id="plugboard-sockets">
+            <!-- Rendered by plugboard-ui.js -->
+          </div>
+        </div>
+
+        <!-- Manual String Input & Help -->
+        <div class="stecker-manual-row">
+          <label for="manual-plugs-input" class="manual-label">Quick Edit Pairs:</label>
+          <input type="text" id="manual-plugs-input" class="manual-input" placeholder="e.g. AM FI NV PS TU WZ" aria-label="Plugboard pairs format">
+          <span class="stecker-hint">Click any socket, then click a second socket to attach a cable. Click an attached plug to disconnect.</span>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR: LIVE CIRCUIT TRACER PANEL -->
+    <aside class="circuit-tracer-panel" id="circuit-tracer-panel" aria-label="Electrical Signal Path Tracer">
+      <div class="tracer-header">
+        <div class="tracer-title-group">
+          <span class="tracer-icon">⚡</span>
+          <h3>ELECTRICAL SIGNAL TRACER</h3>
+        </div>
+        <button type="button" class="btn-tracer-close" id="btn-close-circuit-tracer" aria-label="Close circuit tracer">✕</button>
+      </div>
+      <p class="tracer-explainer">
+        Follows the real-time electrical current from key contact, through the plugboard, across each rotor step, turnaround at the reflector, and return back to the lamp.
+      </p>
+      <div class="circuit-tracer-body" id="circuit-tracer-content">
+        <!-- Rendered by circuit-tracer-ui.js -->
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- MODAL: HISTORICAL PRESETS & CODES -->
+  <dialog id="presets-dialog" class="custom-dialog" closedby="any" aria-labelledby="presets-title">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <h3 id="presets-title">📚 Historical Enigma Presets & Codebooks</h3>
+        <button type="button" class="dialog-close-btn" id="btn-close-presets" aria-label="Close presets">✕</button>
+      </div>
+      <div class="dialog-body">
+        <p class="dialog-intro">
+          Select an authentic WWII military setup from the Heer, Luftwaffe, or Kriegsmarine U-boat fleet, or generate today's daily German wartime codebook key sheet.
+        </p>
+
+        <div class="daily-key-card">
+          <div class="daily-key-info">
+            <h4>🎲 Generate Daily Wartime Codebook Key Sheet</h4>
+            <p>Produces an authentic German key according to historical military regulations: randomized rotor selection, random ring settings (Ringstellung), starting positions (Grundstellung), and 10 plugboard pairs.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-generate-daily-key">Generate Daily Key</button>
+        </div>
+
+        <div class="presets-card-list" id="presets-card-list">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: BATCH TEXT ENCRYPTOR / DECRYPTOR -->
+  <dialog id="batch-dialog" class="custom-dialog" closedby="any" aria-labelledby="batch-title">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <h3 id="batch-title">📝 Batch Message Encryptor & Decryptor</h3>
+        <button type="button" class="dialog-close-btn" id="btn-close-batch" aria-label="Close batch processor">✕</button>
+      </div>
+      <div class="dialog-body">
+        <p class="dialog-intro">
+          Paste any message or text below. The Enigma machine is completely reciprocal: feeding plaintext produces ciphertext, and feeding ciphertext with the identical starting settings produces the original plaintext!
+        </p>
+
+        <div class="batch-inputs-grid">
+          <div class="batch-col">
+            <label for="batch-input-text" class="batch-label">Input Text (Plaintext or Ciphertext):</label>
+            <textarea id="batch-input-text" class="batch-textarea" placeholder="Type or paste text to cipher..."></textarea>
+          </div>
+          <div class="batch-col">
+            <label for="batch-output-text" class="batch-label">Output Result:</label>
+            <textarea id="batch-output-text" class="batch-textarea" readonly placeholder="Encrypted / decrypted output will appear here..."></textarea>
+          </div>
+        </div>
+
+        <div class="batch-actions">
+          <button type="button" class="btn btn-primary" id="btn-run-batch">⚡ Encrypt / Decrypt Now</button>
+          <button type="button" class="btn btn-wood" id="btn-clear-batch">Clear Fields</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: OPERATOR'S FIELD MANUAL & BLETCHLEY PARK HISTORY -->
+  <dialog id="manual-dialog" class="custom-dialog" closedby="any" aria-labelledby="manual-title">
+    <div class="dialog-content manual-content">
+      <div class="dialog-header">
+        <h3 id="manual-title">📖 Operator's Field Manual & Bletchley Park History</h3>
+        <button type="button" class="dialog-close-btn" id="btn-close-manual" aria-label="Close manual">✕</button>
+      </div>
+      <div class="dialog-body manual-body">
+        
+        <section class="manual-section">
+          <h4>1. How the Enigma Machine Operates</h4>
+          <p>
+            The Enigma machine was an electro-mechanical rotor cipher machine developed by Arthur Scherbius at the end of World War I. Adopted by the German military in the late 1920s and extensively throughout World War II, it was regarded as virtually unbreakable.
+          </p>
+          <p>
+            When an operator depresses a key on the keyboard:
+          </p>
+          <ol>
+            <li><strong>Mechanical Stepping:</strong> Before current flows, the fast rotor (rightmost) steps by one position. If a rotor reaches its turnover notch, it engages the mechanical pawl of the adjacent rotor, causing it to advance. Middle rotors exhibit a famous mechanical phenomenon called <em>double-stepping</em>.</li>
+            <li><strong>Steckerbrett (Plugboard):</strong> Current flows from the key contact through the front plugboard, swapping letter pairs connected by patch cables.</li>
+            <li><strong>Rotor Scramblers:</strong> The signal passes through the Entry Wheel (ETW) and journeys forward across the 3 (or 4) rotors from right to left. Each rotor replaces the incoming contact with a scrambled output based on internal wiring, position, and Ringstellung.</li>
+            <li><strong>Umkehrwalze (Reflector):</strong> At the far left, the reflector pairs contacts together and returns the electric current backward through the rotors in the opposite direction.</li>
+            <li><strong>Lampboard:</strong> Current exits through the plugboard and illuminates one corresponding incandescent filament bulb on the lampboard.</li>
+          </ol>
+        </section>
+
+        <section class="manual-section">
+          <h4>2. The Famous Fatal Flaw</h4>
+          <p>
+            Because the reflector pairs contacts together and never connects a contact to itself, <strong>an Enigma machine could never encrypt a letter into itself</strong> (i.e. 'A' could become any letter from B to Z, but never 'A').
+          </p>
+          <p>
+            This mathematical property was a critical vulnerability exploited by cryptanalysts at <strong>Bletchley Park</strong>, including <strong>Alan Turing</strong>, <strong>Gordon Welchman</strong>, and Polish mathematicians <strong>Marian Rejewski, Jerzy Różycki, and Henryk Zygalski</strong>. They constructed the electro-mechanical <em>Bombe</em> machine to rule out invalid rotor combinations by searching for contradictions against known cribs (predictable phrases such as weather reports <em>"WETTERVORHERSAGE"</em>).
+          </p>
+        </section>
+
+        <section class="manual-section">
+          <h4>3. Machine Controls & Keyboard Shortcuts</h4>
+          <ul>
+            <li><kbd>A</kbd> - <kbd>Z</kbd>: Direct physical keyboard typing.</li>
+            <li><strong>Mouse Wheel on Rotors:</strong> Scroll up or down over any rotor window to rotate it manually.</li>
+            <li><strong>Steckerbrett:</strong> Click socket A, then click socket B to connect a braided cable. Click any connected socket to remove the plug.</li>
+            <li><strong>Numbers Toggle:</strong> Toggle between traditional letters (A-Z) and military numbers (01-26).</li>
+          </ul>
+        </section>
+
+        <section class="manual-section">
+          <h4>4. Cryptographic Self-Test</h4>
+          <p>Verify that your simulator matches historical German instruction manuals and Kriegsmarine U-boat cipher transmissions:</p>
+          <button type="button" class="btn btn-wood" id="run-selftest-btn">🛡️ Run Cryptographic Self-Verification Suite</button>
+        </div>
+
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: SELF-TEST VERIFICATION SUITE -->
+  <dialog id="selftest-dialog" class="custom-dialog" closedby="any" aria-labelledby="selftest-title">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <h3 id="selftest-title">🛡️ Cryptographic Self-Verification Suite</h3>
+        <button type="button" class="dialog-close-btn" id="btn-close-selftest" aria-label="Close self test">✕</button>
+      </div>
+      <div class="dialog-body">
+        <p class="dialog-intro">
+          Validating simulation accuracy against historical German Wehrmacht 1930 manual test vectors, 1942 Kriegsmarine U-264 M4 Shark vectors, double-stepping pawl mechanics, and mathematical reciprocity.
+        </p>
+        <div class="selftest-log" id="selftest-log">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification element -->
+  <div id="toast-notification" class="toast-notification" role="status" aria-live="polite"></div>
+
+  <!-- Main scripts -->
+  <script type="module" src="scripts/app.js"></script>
+
+  <!-- Circuit tracer toggle button handler -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const circuitPanel = document.getElementById('circuit-tracer-panel');
+      const toggleBtn = document.getElementById('btn-toggle-circuit');
+      const closeBtn = document.getElementById('btn-close-circuit-tracer');
+      const manualModal = document.getElementById('manual-dialog');
+      const openManualBtn = document.getElementById('btn-open-manual');
+      const closeManualBtn = document.getElementById('btn-close-manual');
+
+      if (toggleBtn && circuitPanel) {
+        // Active by default on desktop
+        if (window.innerWidth > 1240) {
+          toggleBtn.classList.add('active');
+        }
+
+        toggleBtn.addEventListener('click', () => {
+          if (window.innerWidth <= 1240) {
+            const isOpen = circuitPanel.classList.toggle('open');
+            toggleBtn.classList.toggle('active', isOpen);
+          } else {
+            const isHidden = circuitPanel.classList.toggle('hidden');
+            toggleBtn.classList.toggle('active', !isHidden);
+          }
+        });
+      }
+      if (closeBtn && circuitPanel) {
+        closeBtn.addEventListener('click', () => {
+          circuitPanel.classList.remove('open');
+          circuitPanel.classList.add('hidden');
+          if (toggleBtn) toggleBtn.classList.remove('active');
+        });
+      }
+
+      if (openManualBtn && manualModal) {
+        openManualBtn.addEventListener('click', () => {
+          if (typeof manualModal.showModal === 'function') {
+            manualModal.showModal();
+          } else {
+            manualModal.setAttribute('open', '');
+          }
+        });
+      }
+      if (closeManualBtn && manualModal) {
+        closeManualBtn.addEventListener('click', () => {
+          manualModal.close();
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

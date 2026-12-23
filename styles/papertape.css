@@ -1,0 +1,168 @@
+/* ==========================================================================
+   Virtual Enigma Machine - Teleprinter Paper Tape (Schreibstreifen)
+   ========================================================================== */
+
+.paper-tape-section {
+  background: linear-gradient(180deg, #1c1815 0%, #12100e 100%);
+  border: 2px solid #332b24;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tape-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tape-title-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tape-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--brass-mid);
+  text-transform: uppercase;
+}
+
+.tape-grouping-selector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.group-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.group-btn {
+  background: #25201c;
+  color: var(--text-muted);
+  border: 1px solid #42382f;
+  border-radius: 3px;
+  padding: 2px 7px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.15s;
+}
+
+.group-btn:hover {
+  color: #fff;
+  border-color: var(--brass-mid);
+}
+
+.group-btn.active {
+  background: #3d3227;
+  color: var(--brass-light);
+  border-color: var(--brass-mid);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Continuous Paper Ribbon Chute
+   ========================================================================== */
+
+.tape-chute {
+  position: relative;
+  background: #0d0b0a;
+  border: 2px solid #2e2620;
+  border-radius: 6px;
+  padding: 8px 12px;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.95);
+  overflow: hidden;
+}
+
+.tape-feed-slot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 6px;
+  background: linear-gradient(90deg, #1f1b17 0%, #0d0b0a 100%);
+  border-right: 1px solid #3d352d;
+  z-index: 10;
+}
+
+.paper-ribbon {
+  background: 
+    repeating-linear-gradient(90deg, transparent 0px, transparent 15px, rgba(0,0,0,0.02) 15px, rgba(0,0,0,0.02) 16px),
+    #f4eedb;
+  border-top: 1px dashed #d5caa8;
+  border-bottom: 1px dashed #d5caa8;
+  box-shadow: 
+    0 2px 5px rgba(0, 0, 0, 0.5),
+    inset 0 1px 2px rgba(255, 255, 255, 0.6);
+  border-radius: 3px;
+  padding: 6px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tape-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tape-row-label {
+  font-family: var(--font-typewriter);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #73634b;
+  width: 55px;
+  flex-shrink: 0;
+}
+
+.tape-strip {
+  font-family: var(--font-typewriter);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #1f1a14;
+  white-space: nowrap;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  flex: 1;
+  padding: 2px 0;
+  min-height: 24px;
+}
+
+/* Monospaced stamped typewriter ink aesthetic */
+.tape-strip.cipher-tape {
+  color: #8c1d1d;
+  font-weight: 800;
+  text-shadow: 0 0 1px rgba(140, 29, 29, 0.3);
+}
+
+.tape-strip.plain-tape {
+  color: #2b3542;
+}
+
+/* Custom minimal scrollbar for tape */
+.tape-strip::-webkit-scrollbar {
+  height: 4px;
+}
+.tape-strip::-webkit-scrollbar-thumb {
+  background: #c7beab;
+  border-radius: 2px;
+}
+
+/* Paper Tape Toolbar */
+.tape-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
