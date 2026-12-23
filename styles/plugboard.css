@@ -1,0 +1,229 @@
+/* ==========================================================================
+   Virtual Enigma Machine - Steckerbrett (Plugboard) Styling
+   ========================================================================== */
+
+.steckerbrett-section {
+  background: linear-gradient(180deg, #181513 0%, #0d0c0b 100%);
+  border: 2px solid #2d2620;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stecker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stecker-status {
+  font-family: var(--font-typewriter);
+  font-size: 0.78rem;
+  color: var(--brass-light);
+  margin-top: 2px;
+}
+
+.stecker-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Interactive Steckerbrett Board & SVG Overlay
+   ========================================================================== */
+
+.steckerbrett-board {
+  position: relative;
+  background: 
+    radial-gradient(circle at 50% 50%, #1c1815 0%, #110f0d 100%);
+  border: 2px solid #362e26;
+  border-radius: 6px;
+  padding: 16px 10px 24px 10px;
+  min-height: 190px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+.plugboard-svg-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.plugboard-sockets-layer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  z-index: 10;
+}
+
+.stecker-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* Individual Stecker Socket Button */
+.stecker-socket {
+  background: 
+    radial-gradient(circle at 50% 50%, #26211c 0%, #13110f 100%);
+  border: 2px solid #4a3e32;
+  border-radius: 6px;
+  width: 44px;
+  height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 2px;
+  cursor: pointer;
+  outline: none;
+  position: relative;
+  transition: all 0.15s ease;
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.7),
+    inset 0 1px 2px rgba(255, 255, 255, 0.08);
+}
+
+.stecker-socket:hover {
+  border-color: var(--brass-mid);
+  transform: translateY(-1px);
+}
+
+.socket-letter {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--brass-light);
+  line-height: 1;
+}
+
+/* Twin Jack Holes (Authentic military twin plug socket) */
+.socket-jack-hole {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 14px;
+  height: 22px;
+  background: #080706;
+  border-radius: 4px;
+  border: 1px solid #332b22;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.95);
+}
+
+.jack-contact {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffd269 0%, #7d5913 70%, #2b1f06 100%);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.8);
+}
+
+.socket-connected-label {
+  font-family: var(--font-typewriter);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--brass-light);
+  line-height: 1;
+}
+
+/* Selected Socket (Waiting for second plug) */
+.stecker-socket.selected-socket {
+  border-color: #ffd043;
+  box-shadow: 
+    0 0 12px rgba(255, 208, 67, 0.7),
+    inset 0 0 6px rgba(255, 208, 67, 0.5);
+  animation: socketPulsate 1s infinite alternate;
+}
+
+@keyframes socketPulsate {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+/* Plugged Socket */
+.stecker-socket.plugged-socket {
+  border-color: var(--cable-color, var(--brass-mid));
+}
+
+.stecker-socket.plugged-socket .socket-connected-label {
+  color: var(--cable-color, var(--brass-light));
+}
+
+/* ==========================================================================
+   Manual Stecker Edit Row
+   ========================================================================== */
+
+.stecker-manual-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-top: 1px solid #29231c;
+  padding-top: 10px;
+}
+
+.manual-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--brass-light);
+}
+
+.manual-input {
+  background: #14110f;
+  color: var(--brass-light);
+  border: 1px solid #45392d;
+  border-radius: 4px;
+  padding: 5px 10px;
+  font-family: var(--font-typewriter);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  width: 240px;
+  outline: none;
+}
+
+.manual-input:focus {
+  border-color: var(--brass-mid);
+}
+
+.stecker-hint {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-style: italic;
+  flex: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 650px) {
+  .stecker-socket {
+    width: 32px;
+    height: 44px;
+  }
+  .socket-letter {
+    font-size: 0.75rem;
+  }
+  .socket-jack-hole {
+    width: 11px;
+    height: 18px;
+    gap: 2px;
+  }
+  .jack-contact {
+    width: 4px;
+    height: 4px;
+  }
+  .stecker-row {
+    gap: 8px;
+  }
+  .steckerbrett-board {
+    padding: 10px 4px 18px 4px;
+  }
+}
