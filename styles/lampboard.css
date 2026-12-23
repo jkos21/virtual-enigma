@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Virtual Enigma Machine - Lampboard (Lampenfeld) Styling
+   ========================================================================== */
+
+.lampboard-section {
+  background: 
+    radial-gradient(ellipse at 50% 50%, #211c18 0%, #141210 100%);
+  border: 2px solid #2d2621;
+}
+
+.lampboard-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.lamp-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Individual Incandescent Lamp Bulb */
+.lamp-bulb {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: 
+    radial-gradient(circle at 40% 40%, #302619 0%, #19140d 75%, #0d0a06 100%);
+  border: 2px solid #4a3e30;
+  border-top-color: #5c4d3b;
+  border-bottom-color: #2e261d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 
+    0 3px 6px rgba(0, 0, 0, 0.7),
+    inset 0 2px 4px rgba(0, 0, 0, 0.9),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.1);
+  transition: all 0.06s ease-out;
+  cursor: default;
+}
+
+/* Stamped Glass Letter */
+.lamp-text {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #8c785c;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  transition: all 0.06s ease-out;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Internal Filament */
+.filament {
+  position: absolute;
+  width: 14px;
+  height: 8px;
+  border: 1px dashed rgba(180, 140, 70, 0.25);
+  border-radius: 50%;
+  opacity: 0.4;
+  z-index: 1;
+  transition: all 0.06s ease-out;
+}
+
+/* ==========================================================================
+   Illuminated Lamp State (Incandescent Glowing Filament)
+   ========================================================================== */
+
+.lamp-bulb.lamp-lit {
+  background: 
+    radial-gradient(circle at 50% 50%, #fffdec 0%, #ffde59 30%, #ff9e1b 70%, #d96800 100%);
+  border-color: #ffe680;
+  box-shadow: 
+    0 0 16px #ffbe33,
+    0 0 32px #ff8c00,
+    0 0 60px rgba(255, 140, 0, 0.6),
+    inset 0 0 8px #ffffff;
+  transform: scale(1.04);
+}
+
+.lamp-bulb.lamp-lit .lamp-text {
+  color: #2b1300;
+  text-shadow: 
+    0 0 4px #ffe680,
+    0 0 10px rgba(255, 255, 255, 0.8);
+  font-weight: 900;
+}
+
+.lamp-bulb.lamp-lit .filament {
+  opacity: 1;
+  border-color: #ffffff;
+  box-shadow: 0 0 6px #ffffff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 650px) {
+  .lamp-bulb {
+    width: 34px;
+    height: 34px;
+  }
+  .lamp-text {
+    font-size: 0.95rem;
+  }
+  .lamp-row {
+    gap: 7px;
+  }
+  .lampboard-grid {
+    gap: 8px;
+  }
+}

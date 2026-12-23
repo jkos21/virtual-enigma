@@ -1,0 +1,248 @@
+/* ==========================================================================
+   Virtual Enigma Machine - Circuit Tracer Styling
+   ========================================================================== */
+
+.circuit-tracer-panel {
+  background: linear-gradient(180deg, #1a1714 0%, #100f0d 100%);
+  border: 2px solid #3d3328;
+  border-radius: 10px;
+  width: 360px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 
+    0 15px 40px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  padding: 18px;
+  gap: 12px;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.circuit-tracer-panel.hidden {
+  display: none;
+}
+
+/* Slide-out behavior on smaller screens */
+@media (max-width: 1240px) {
+  .circuit-tracer-panel {
+    position: fixed;
+    top: 70px;
+    right: 0;
+    bottom: 20px;
+    width: 340px;
+    z-index: 90;
+    transform: translateX(110%);
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8);
+  }
+
+  .circuit-tracer-panel.open {
+    transform: translateX(0);
+    display: flex !important;
+  }
+}
+
+.tracer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #362e24;
+  padding-bottom: 10px;
+}
+
+.tracer-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tracer-title-group h3 {
+  font-size: 0.88rem;
+  letter-spacing: 1px;
+  color: var(--brass-light);
+  font-weight: 800;
+}
+
+.btn-tracer-close {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.btn-tracer-close:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.tracer-explainer {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Empty State */
+.circuit-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.circuit-icon {
+  font-size: 2.2rem;
+  opacity: 0.5;
+}
+
+/* Active Circuit Flow Header */
+.circuit-header {
+  background: #12100e;
+  border: 1px solid #2e261d;
+  border-radius: 6px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-typewriter);
+}
+
+.circuit-badge {
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.circuit-badge.in {
+  background: #25282e;
+  color: #60a5fa;
+  border: 1px solid #3b82f6;
+}
+
+.circuit-badge.out {
+  background: #3b2813;
+  color: #fbbf24;
+  border: 1px solid #f59e0b;
+}
+
+.circuit-arrow-flow {
+  font-size: 0.8rem;
+  color: var(--brass-mid);
+  animation: pulseArrow 1.5s infinite;
+}
+
+@keyframes pulseArrow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* Step-by-Step Flow List */
+.circuit-steps-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 520px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.circuit-steps-flow::-webkit-scrollbar {
+  width: 4px;
+}
+.circuit-steps-flow::-webkit-scrollbar-thumb {
+  background: #3b3226;
+  border-radius: 2px;
+}
+
+.circuit-step-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #171412;
+  border: 1px solid #2d261e;
+  border-radius: 5px;
+  padding: 6px 10px;
+  transition: all 0.2s ease;
+  animation: stepFadeIn 0.25s ease-out backwards;
+  animation-delay: calc(var(--step-idx, 0) * 0.02s);
+}
+
+@keyframes stepFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.step-num {
+  font-family: var(--font-typewriter);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  width: 18px;
+}
+
+.step-icon {
+  font-size: 1rem;
+}
+
+.step-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.step-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--brass-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.step-desc {
+  font-family: var(--font-typewriter);
+  font-size: 0.72rem;
+  color: #cfc7bc;
+  line-height: 1.3;
+}
+
+/* Stage-specific accent colors */
+.circuit-step-item.key {
+  border-left: 3px solid #60a5fa;
+}
+
+.circuit-step-item.plugboard_in,
+.circuit-step-item.plugboard_out {
+  border-left: 3px solid #a78bfa;
+}
+
+.circuit-step-item.rotor_forward {
+  border-left: 3px solid #38bdf8;
+}
+
+.circuit-step-item.reflector {
+  border-left: 3px solid #ec4899;
+  background: #1f141a;
+}
+
+.circuit-step-item.rotor_backward {
+  border-left: 3px solid #4ade80;
+}
+
+.circuit-step-item.lamp {
+  border-left: 3px solid #f59e0b;
+  background: #241a0d;
+}
