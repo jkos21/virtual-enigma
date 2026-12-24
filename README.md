@@ -79,7 +79,7 @@ npx serve .
 - **Frontend:** Vanilla HTML5, CSS3, and native ES modules — zero runtime or build dependencies, no bundler, no build step.
 - **Audio:** Procedural mechanical sound synthesis via the browser's native Web Audio API (no sampled audio assets).
 - **Security:** Strict Content Security Policy (CSP) compatible — no inline `<script>` tags, no inline event handlers, and no external CDNs or web fonts.
-- **Hosting & CI:** Static deployment to AWS S3 + CloudFront via GitHub Actions OIDC on merges to `main`.
+- **Hosting & CI:** Static CDN deployment via keyless GitHub Actions OIDC on merges to `main`.
 
 ## Development
 
@@ -148,7 +148,7 @@ virtual-enigma/
 ├── .github/
 │   └── workflows/
 │       ├── ci.yml              # Cryptographic tests + syntax check on push/PR
-│       └── deploy.yml          # OIDC static deploy to S3 + CloudFront on main
+│       └── deploy.yml          # Keyless OIDC static deploy on main
 ├── docs/
 │   └── screenshot.png          # Live simulator screenshot
 ├── index.html                  # Main Web Application entry point

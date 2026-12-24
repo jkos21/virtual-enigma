@@ -1,14 +1,14 @@
 # Virtual Enigma — Agent Roadmap (Public Launch on `enigma.kosterman.com`)
 
 > **Visibility Track:** **`PUBLIC`** (launched 2026-12-23 after Phase 0 & Phase 1 checks).
-> **Target Domain:** `https://enigma.kosterman.com` via AWS S3 + CloudFront + ACM + Route 53 hosted zone.
+> **Target Domain:** `https://enigma.kosterman.com` via static CDN hosting (infrastructure managed privately).
 > **Org Governance:** Follow [`../GITHUB_ORG_AND_HOSTING_ROADMAP.md`](../GITHUB_ORG_AND_HOSTING_ROADMAP.md).
 
 ---
 
 ## Agent Mission Brief
 
-`virtual-enigma` is a zero-dependency WWII Enigma cipher simulator (Enigma I, Kriegsmarine M3, M4 Shark) featuring authentic double-stepping pawl mechanics, interactive QWERTZ keyboard/lampboard, plugboard cable patching, paper tape, Web Audio mechanical sound synthesis, and a historical test-vector suite (`tests/test-suite.js`). Your primary mission is to audit asset licensing, wire automated CI + AWS OIDC deployment to `enigma.kosterman.com`, and launch the repository publicly.
+`virtual-enigma` is a zero-dependency WWII Enigma cipher simulator (Enigma I, Kriegsmarine M3, M4 Shark) featuring authentic double-stepping pawl mechanics, interactive QWERTZ keyboard/lampboard, plugboard cable patching, paper tape, Web Audio mechanical sound synthesis, and a historical test-vector suite (`tests/test-suite.js`). Your primary mission is to audit asset licensing, wire automated CI + keyless OIDC deployment to `enigma.kosterman.com`, and launch the repository publicly.
 
 ---
 
@@ -29,9 +29,9 @@
 
 - [x] **1.1 Mobile / Tablet Ergonomics & CSP Verification**
   - Verify touch interaction on mobile/tablet viewports (plugboard socket tapping/patching, rotor thumbwheel scrolling, keyboard + lampboard visibility without viewport clipping, iOS Safari Web Audio unlock on first tap).
-  - Verify zero inline script violations against the strict Zero-API CloudFront CSP profile (`default-src 'self'`; move any inline event handlers in `index.html` to `scripts/` if needed so `'unsafe-inline'` scripts are unnecessary). *(Verified live on `https://enigma.kosterman.com` across 1440×900 desktop, 375×812 phone [touch, DPR 3], and 820×1180 tablet [touch, DPR 2]: 0 CSP violations, 0 console/network errors, 0 horizontal overflow/clipping, key/rotor/plugboard/drawer interactions passing after PR #8. iOS Safari audio unlock to be confirmed manually.)*
+  - Verify zero inline script violations against the strict Zero-API CSP profile (`default-src 'self'`; move any inline event handlers in `index.html` to `scripts/` if needed so `'unsafe-inline'` scripts are unnecessary). *(Verified live on `https://enigma.kosterman.com` across 1440×900 desktop, 375×812 phone [touch, DPR 3], and 820×1180 tablet [touch, DPR 2]: 0 CSP violations, 0 console/network errors, 0 horizontal overflow/clipping, key/rotor/plugboard/drawer interactions passing after PR #8. iOS Safari audio unlock to be confirmed manually.)*
 - [x] **1.2 Keyless AWS OIDC Deployment**
-  - Create `.github/workflows/deploy.yml` syncing static site assets (`index.html`, `scripts/**`, `styles/**`, `audio/**`) to `s3://kosterman-public-sites/virtual-enigma/` and invalidating CloudFront on `main`.
+  - Create `.github/workflows/deploy.yml` syncing static site assets (`index.html`, `scripts/**`, `styles/**`, `audio/**`) to the private static origin and invalidating the CDN cache on `main`.
 - [x] **1.3 Polish README & Flip Repository to `PUBLIC`**
   - Add screenshot/GIF and live `https://enigma.kosterman.com` link to `README.md`.
   - Flip repository visibility:

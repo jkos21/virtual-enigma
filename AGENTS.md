@@ -26,7 +26,7 @@ Any change to `scripts/enigma-engine.js` must preserve these properties:
 - **Historical test vectors:** all assertions in `tests/test-suite.js` (1930 Wehrmacht instruction manual vector, reciprocity, 1942 U-264 M4 message prefix, double-stepping sequence, and self-encryption impossibility) must continue to pass.
 
 ## Strict Content Security Policy (CSP)
-Production is served under CloudFront policy `kosterman-zero-api-static-headers`:
+Production is served with this Content-Security-Policy header:
 ```
 default-src 'self'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:;
 ```
@@ -42,9 +42,9 @@ for f in scripts/*.js tests/*.js; do node --check "$f"; done
 - Local preview: `python3 -m http.server` (or any static server from the repo root).
 
 ## Deployment & Secrets Policy
-- Merging to `main` triggers `.github/workflows/deploy.yml`, which runs `node tests/test-suite.js`, stages `index.html`, `scripts/`, `styles/` (and `audio/` if non-empty), authenticates via GitHub OIDC, syncs to private S3, and invalidates CloudFront.
+- Merging to `main` triggers `.github/workflows/deploy.yml`, which runs `node tests/test-suite.js`, stages `index.html`, `scripts/`, `styles/` (and `audio/` if non-empty), authenticates via GitHub OIDC, deploys to the private static origin, and invalidates the CDN cache.
 - AWS configuration lives strictly in GitHub Actions secrets (`AWS_DEPLOY_ROLE_ARN`, `AWS_S3_BUCKET`, `AWS_S3_PREFIX`, `AWS_CLOUDFRONT_DISTRIBUTION_ID`).
-- **Never commit AWS account IDs, role ARNs, CloudFront distribution IDs, or Route 53 zone IDs** into this repository.
+- **Never commit AWS account IDs, role ARNs, bucket names or prefixes, CloudFront distribution IDs, response-header policy names or IDs, or Route 53 zone IDs** in repository files, commit messages, or PR text.
 - **Do not rename or transfer this repository** — the AWS OIDC trust policy is pinned to the current repository ID.
 
 ## Commit & PR Convention
