@@ -11,7 +11,7 @@
 - `styles/` — modular stylesheets (`main.css`, `enigma-case.css`, `rotors.css`, `lampboard.css`, `keyboard.css`, `plugboard.css`, `papertape.css`, `circuit-tracer.css`).
 - `audio/` — intentionally empty (kept only for optional deploy staging if non-empty).
 - `tests/test-suite.js` — headless Node.js cryptographic verification suite covering historical vectors and mechanical invariants.
-- `.github/workflows/` — `ci.yml` (tests + syntax check on push/PR) and `deploy.yml` (OIDC deploy to S3 + CloudFront on `main`).
+- `.github/workflows/` — `ci.yml` (tests + syntax check on push/PR) and `deploy.yml` (keyless OIDC static deploy on `main`).
 
 ## Cryptographic Invariants (Must Not Break)
 Any change to `scripts/enigma-engine.js` must preserve these properties:
