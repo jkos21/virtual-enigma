@@ -29,8 +29,8 @@
 
 - [ ] **1.1 Mobile / Tablet Ergonomics & CSP Verification**
   - Verify touch interaction on mobile/tablet viewports (plugboard socket tapping/patching, rotor thumbwheel scrolling, keyboard + lampboard visibility without viewport clipping, iOS Safari Web Audio unlock on first tap).
-  - Verify zero inline script violations against the strict Zero-API CloudFront CSP profile (`default-src 'self'`; move any inline event handlers in `index.html` to `scripts/` if needed so `'unsafe-inline'` scripts are unnecessary).
-- [ ] **1.2 Keyless AWS OIDC Deployment**
+  - Verify zero inline script violations against the strict Zero-API CloudFront CSP profile (`default-src 'self'`; move any inline event handlers in `index.html` to `scripts/` if needed so `'unsafe-inline'` scripts are unnecessary). *(Inline `<script>` moved to `scripts/ui-panels.js`; mobile/tablet touch check still pending.)*
+- [x] **1.2 Keyless AWS OIDC Deployment**
   - Create `.github/workflows/deploy.yml` syncing static site assets (`index.html`, `scripts/**`, `styles/**`, `audio/**`) to `s3://REDACTED/virtual-enigma/` and invalidating CloudFront on `main`.
 - [ ] **1.3 Polish README & Flip Repository to `PUBLIC`**
   - Add screenshot/GIF and live `https://enigma.kosterman.com` link to `README.md`.
