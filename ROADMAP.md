@@ -20,8 +20,8 @@
 - [x] **0.2 Audio & Asset License Audit**
   - Inspect `audio/` and `styles/` (fonts/textures, if any). Verify all audio files are either procedurally synthesized via Web Audio API or carry redistribute-safe open-source/CC0 licenses; replace or procedurally synthesize any ambiguous sample before going public.
   - Add root `LICENSE` (`MIT`) and `AGENTS.md` documenting cryptographic invariants (reciprocal reflector/rotor wiring, double-stepping notch turnover, M4 thin reflector + Greek rotor rules).
-- [ ] **0.3 Secret & PII History Check**
-  - Run `gitleaks detect --source . -v` and confirm zero personal identifiers or local machine paths exist in files or commit history.
+- [x] **0.3 Secret & PII History Check**
+  - Run `gitleaks detect --source . -v` and confirm zero personal identifiers or local machine paths exist in files or commit history. *(No secrets, local paths, or personal emails found; Route 53 hosted zone ID removed from `ROADMAP.md` working tree, still present in initial commit `f2ebe74` pending history-rewrite decision.)*
 
 ---
 
