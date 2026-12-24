@@ -1,8 +1,7 @@
 # Virtual Enigma — Agent Roadmap (Public Launch on `enigma.kosterman.com`)
 
 > **Visibility Track:** **`PUBLIC`** (launched 2026-12-23 after Phase 0 & Phase 1 checks).
-> **Target Domain:** `https://enigma.kosterman.com` via static CDN hosting (infrastructure managed privately).
-> **Org Governance:** Follow [`../GITHUB_ORG_AND_HOSTING_ROADMAP.md`](../GITHUB_ORG_AND_HOSTING_ROADMAP.md).
+> **Target Domain:** `https://enigma.kosterman.com` (static CDN hosting).
 
 ---
 
