@@ -215,3 +215,40 @@
 .rotor-ring-select:hover {
   border-color: var(--brass-mid);
 }
+
+@media (max-width: 650px) {
+  .rotors-container,
+  .rotors-container.model-m4 {
+    gap: 8px;
+  }
+
+  .rotor-assembly {
+    min-width: 92px;
+    flex: 1 1 92px;
+    max-width: 112px;
+    padding: 8px 5px;
+    gap: 8px;
+  }
+
+  .rotor-window {
+    width: 50px;
+    height: 60px;
+  }
+
+  .rotor-ring-box {
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 6px;
+  }
+
+  .ring-label {
+    font-size: 0.6rem;
+  }
+
+  .rotor-ring-select {
+    font-size: 0.68rem;
+    padding: 2px 4px;
+    max-width: 100%;
+    text-align: center;
+  }
+}

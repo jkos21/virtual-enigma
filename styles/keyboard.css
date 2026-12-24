@@ -112,14 +112,17 @@
 /* Responsive adjustments */
 @media (max-width: 650px) {
   .key-btn {
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
+  }
+  .key-chrome {
+    padding: 2px;
   }
   .key-cap {
-    font-size: 1rem;
+    font-size: 0.88rem;
   }
   .key-row {
-    gap: 7px;
+    gap: 3px;
   }
   .keyboard-grid {
     gap: 8px;
