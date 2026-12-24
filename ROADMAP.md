@@ -14,7 +14,7 @@
 
 ## Phase 0: Pre-Public Audit, Licensing & CI
 
-- [ ] **0.1 Automated Historical Test Vector CI**
+- [x] **0.1 Automated Historical Test Vector CI**
   - Inspect `tests/test-suite.js` and ensure it can run cleanly headlessly via `node tests/test-suite.js` (exiting non-zero on failure).
   - Add `.github/workflows/ci.yml` running the Enigma cryptographic test suite and static HTML/JS syntax verification on every push and PR.
 - [ ] **0.2 Audio & Asset License Audit**
