@@ -2,10 +2,14 @@
 
 A historically authentic, cryptographically accurate web application simulating the German **Enigma I** (Heer / Luftwaffe), **Enigma M3** (Kriegsmarine), and **Enigma M4** (Kriegsmarine U-boat Shark) cipher machines.
 
-![Virtual Enigma Machine](https://img.shields.io/badge/Enigma-I%20%7C%20M3%20%7C%20M4-gold)
+![Enigma I, M3, and M4](https://img.shields.io/badge/Enigma-I%20%7C%20M3%20%7C%20M4-gold)
 ![Web Audio API](https://img.shields.io/badge/Audio-Web%20Audio%20API-blue)
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-brightgreen)
 ![Tests](https://img.shields.io/badge/Tests-100%25%20Passing-success)
+
+**▶ Live demo: [enigma.kosterman.com](https://enigma.kosterman.com)**
+
+![Virtual Enigma Machine screenshot](docs/screenshot.png)
 
 ---
 
@@ -25,8 +29,8 @@ A historically authentic, cryptographically accurate web application simulating 
 - **Antique Oak Wood & Bakelite Casing:** Brass identification plaques (*"Chiffriermaschinen A.G. Berlin"*), slotted screw rivets, and authentic WWII finish.
 - **Glowing Lampboard (Lampenfeld):** 26 incandescent filament lamps arranged in German QWERTZ layout that illuminate with warm radial amber glows and thermal filament decay when keys are depressed.
 - **Tactile Typewriter Keyboard (Tastatur):** Nickel chrome-bezel circular keys with 3D mechanical strike depression when clicked or typed on a physical keyboard.
-- **Interactive 3D Rotors (Walzenlage):** Knurled metallic thumbwheels you can scroll with mouse wheel, drag, or click step arrows, featuring authentic glass window reflections.
-- **Interactive Plugboard (Steckerbrett):** Click or drag between sockets to string drooped braided cables with realistic gravity sag and brass plugs.
+- **Interactive 3D Rotors (Walzenlage):** Knurled metallic thumbwheels you can turn with the mouse wheel or click/tap the ▲/▼ step arrows (on touch screens, use the ▲/▼ buttons), featuring authentic glass window reflections.
+- **Interactive Plugboard (Steckerbrett):** Click (or tap) one socket, then another to string drooped braided cables with realistic gravity sag and brass plugs.
 - **Teleprinter Paper Tape (Schreibstreifen):** Dual continuous typewriter paper ribbons recording plaintext and ciphertext with Wehrmacht 5-letter or Kriegsmarine 4-letter military blocks.
 
 ### 3. Procedural Mechanical Sound Synthesizer (Web Audio API)
@@ -54,7 +58,7 @@ A historically authentic, cryptographically accurate web application simulating 
 
 ## 🚀 Quick Start
 
-Because this web app uses standard modern HTML5, CSS3, and ES Modules with zero external build dependencies, you can run it immediately with any static server or open it directly in modern browsers:
+Because this web app uses native HTML5, CSS3, and ES Modules with zero external build dependencies, run it from a local static server (browsers block ES modules loaded over `file://`):
 
 ### Option A: Using Python (Recommended)
 ```bash
@@ -67,6 +71,22 @@ Then open [http://localhost:8000](http://localhost:8000) in your web browser.
 ```bash
 npx serve .
 ```
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend:** Vanilla HTML5, CSS3, and native ES modules — zero runtime or build dependencies, no bundler, no build step.
+- **Audio:** Procedural mechanical sound synthesis via the browser's native Web Audio API (no sampled audio assets).
+- **Security:** Strict Content Security Policy (CSP) compatible — no inline `<script>` tags, no inline event handlers, and no external CDNs or web fonts.
+- **Hosting & CI:** Static deployment to AWS S3 + CloudFront via GitHub Actions OIDC on merges to `main`.
+
+## Development
+
+- Run cryptographic tests: `node tests/test-suite.js`
+- Check syntax across scripts and tests: `for f in scripts/*.js tests/*.js; do node --check "$f"; done`
+- GitHub Actions CI runs both checks on every push and pull request.
+- Contributor notes, CSP rules, and cryptographic invariants are documented in [AGENTS.md](AGENTS.md).
 
 ---
 
@@ -125,6 +145,12 @@ Building upon initial breakthroughs by Polish mathematicians **Marian Rejewski, 
 
 ```
 virtual-enigma/
+├── .github/
+│   └── workflows/
+│       ├── ci.yml              # Cryptographic tests + syntax check on push/PR
+│       └── deploy.yml          # OIDC static deploy to S3 + CloudFront on main
+├── docs/
+│   └── screenshot.png          # Live simulator screenshot
 ├── index.html                  # Main Web Application entry point
 ├── styles/
 │   ├── main.css                # Base layout, theme variables, dialogs, toasts
@@ -141,14 +167,18 @@ virtual-enigma/
 │   ├── plugboard-ui.js         # Interactive SVG plugboard cable controller
 │   ├── circuit-tracer-ui.js    # Live signal flow visualization renderer
 │   ├── tape-printer.js         # Paper tape military formatting and exporter
+│   ├── ui-panels.js            # Circuit tracer & manual panel toggles
 │   └── app.js                  # Main application orchestrator and event binding
 ├── tests/
 │   └── test-suite.js           # Automated test suite with historical vectors
-└── README.md                   # Comprehensive documentation and guide
+├── AGENTS.md                   # Contributor guidelines & crypto invariants
+├── LICENSE                     # MIT License
+├── README.md                   # Comprehensive documentation and guide
+└── ROADMAP.md                  # Project launch & enhancement roadmap
 ```
 
 ---
 
 ## 📄 License
 
-MIT License. Designed and built with pride for cryptographic history, education, and simulation enthusiasts.
+MIT License — see [LICENSE](LICENSE). © 2026 James Kosterman.
