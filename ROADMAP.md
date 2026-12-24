@@ -1,6 +1,6 @@
 # Virtual Enigma — Agent Roadmap (Public Launch on `enigma.kosterman.com`)
 
-> **Visibility Track:** Currently `PRIVATE` $\rightarrow$ Promote to **`PUBLIC`** after Phase 0 & Phase 1 checks.
+> **Visibility Track:** **`PUBLIC`** (launched 2026-12-23 after Phase 0 & Phase 1 checks).
 > **Target Domain:** `https://enigma.kosterman.com` via AWS S3 + CloudFront + ACM + Route 53 hosted zone.
 > **Org Governance:** Follow [`../GITHUB_ORG_AND_HOSTING_ROADMAP.md`](../GITHUB_ORG_AND_HOSTING_ROADMAP.md).
 
@@ -32,7 +32,7 @@
   - Verify zero inline script violations against the strict Zero-API CloudFront CSP profile (`default-src 'self'`; move any inline event handlers in `index.html` to `scripts/` if needed so `'unsafe-inline'` scripts are unnecessary). *(Verified live on `https://enigma.kosterman.com` across 1440×900 desktop, 375×812 phone [touch, DPR 3], and 820×1180 tablet [touch, DPR 2]: 0 CSP violations, 0 console/network errors, 0 horizontal overflow/clipping, key/rotor/plugboard/drawer interactions passing after PR #8. iOS Safari audio unlock to be confirmed manually.)*
 - [x] **1.2 Keyless AWS OIDC Deployment**
   - Create `.github/workflows/deploy.yml` syncing static site assets (`index.html`, `scripts/**`, `styles/**`, `audio/**`) to `s3://REDACTED/virtual-enigma/` and invalidating CloudFront on `main`.
-- [ ] **1.3 Polish README & Flip Repository to `PUBLIC`**
+- [x] **1.3 Polish README & Flip Repository to `PUBLIC`**
   - Add screenshot/GIF and live `https://enigma.kosterman.com` link to `README.md`.
   - Flip repository visibility:
     ```bash
@@ -40,6 +40,7 @@
       --description "Zero-dependency WWII Enigma (I, M3, M4) cipher machine simulator with authentic double-stepping mechanics" \
       --homepage "https://enigma.kosterman.com"
     ```
+  - *(Public since 2026-12-23 with Secret Scanning + Push Protection enabled, topics added, and `main` protected by the required `test-and-syntax` CI check.)*
 
 ---
 
