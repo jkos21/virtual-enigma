@@ -42,6 +42,12 @@
   }
 }
 
+@media (max-width: 650px) {
+  .circuit-tracer-panel {
+    width: min(340px, calc(100vw - 12px));
+  }
+}
+
 .tracer-header {
   display: flex;
   justify-content: space-between;

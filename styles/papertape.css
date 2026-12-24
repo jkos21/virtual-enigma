@@ -166,3 +166,18 @@
   gap: 8px;
   flex-wrap: wrap;
 }
+
+@media (max-width: 650px) {
+  .paper-tape-section {
+    padding: 10px 8px;
+  }
+
+  .tape-row-label {
+    width: 48px;
+    font-size: 0.66rem;
+  }
+
+  .paper-ribbon {
+    padding: 6px 8px;
+  }
+}

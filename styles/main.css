@@ -450,6 +450,29 @@ body {
 }
 
 @media (max-width: 650px) {
+  .app-header {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .controls-toolbar {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .control-group {
+    flex: 1 1 150px;
+  }
+
+  .custom-select {
+    width: 100%;
+  }
+
+  .main-workspace {
+    padding: 12px 6px;
+    gap: 14px;
+  }
+
   .batch-inputs-grid {
     grid-template-columns: 1fr;
   }

@@ -205,11 +205,12 @@
 /* Responsive adjustments */
 @media (max-width: 650px) {
   .stecker-socket {
-    width: 32px;
+    width: 30px;
     height: 44px;
+    padding: 3px 1px;
   }
   .socket-letter {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
   }
   .socket-jack-hole {
     width: 11px;
@@ -220,10 +221,20 @@
     width: 4px;
     height: 4px;
   }
+  .socket-connected-label {
+    font-size: 0.58rem;
+  }
   .stecker-row {
-    gap: 8px;
+    gap: 4px;
   }
   .steckerbrett-board {
-    padding: 10px 4px 18px 4px;
+    padding: 10px 3px 18px 3px;
+  }
+  .manual-input {
+    width: 100%;
+    max-width: 240px;
+  }
+  .stecker-hint {
+    flex-basis: 100%;
   }
 }
